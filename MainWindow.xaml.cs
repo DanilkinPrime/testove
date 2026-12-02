@@ -1,5 +1,5 @@
 using System.Windows;
-using System.Windows.Media;
+using System.Windows.Controls;
 
 namespace MyWpfApp;
 
@@ -14,20 +14,25 @@ public partial class MainWindow : Window
 
     private void UpgradeButton_Click(object sender, RoutedEventArgs e)
     {
-        if (!_isUpgraded)
-        {
-            // Update UI to Pro Plan state
-            PlanTitleText.Text = "Account Summary (Pro)";
-            ProjectsCountText.Text = "Unlimited";
-            StorageText.Text = "68.4 / 500 GB";
-            BillingCycleText.Text = "Pro plan active • Renews Jan 1, 2027";
+        // Runs only once: after the first click the texts stay updated
+        if (_isUpgraded) return;
+        _isUpgraded = true;
 
-            // Change button appearance to show confirmation
-            UpgradeButton.Content = "Workspace Upgraded ✓";
-            UpgradeButton.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#10B981"));
-            UpgradeButton.IsEnabled = false;
+        // Update texts to Pro Plan state
+        PlanTitleText.Text = "Account Summary (Pro)";
+        ProjectsCountText.Text = "Unlimited";
+        StorageText.Text = "68.4 / 500 GB";
+        BillingCycleText.Text = "Pro plan active • Renews Jan 1, 2027";
 
-            _isUpgraded = true;
-        }
+        // Update text colors from the XAML theme resources (SetResourceReference keeps them theme-aware)
+        ProjectsCountText.SetResourceReference(TextBlock.ForegroundProperty, "SuccessTextBrush");
+        StorageText.SetResourceReference(TextBlock.ForegroundProperty, "SuccessTextBrush");
+        BillingCycleText.SetResourceReference(TextBlock.ForegroundProperty, "SuccessTextBrush");
+
+        // Button confirmation state
+        UpgradeButton.Content = "Workspace Upgraded ✓";
+        UpgradeButton.SetResourceReference(Control.BackgroundProperty, "SuccessBrush");
+        UpgradeButton.SetResourceReference(Control.BorderBrushProperty, "SuccessBorderBrush");
+        UpgradeButton.IsEnabled = false;
     }
 }
